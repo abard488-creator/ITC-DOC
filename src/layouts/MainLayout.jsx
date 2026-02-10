@@ -37,12 +37,16 @@ export const MainLayout = ({ children, isFinalized, onToggleLock }) => {
         {/* Top Navigation */}
         <header className="fixed top-0 left-0 right-0 h-16 border-b bg-background/80 backdrop-blur-md z-50 flex items-center px-4 justify-between">
           <div className="flex items-center gap-4 flex-1">
-            <div className="flex items-center gap-2 font-bold text-xl tracking-tight">
+            <div className="flex items-center gap-2 font-bold text-xl tracking-tight pr-4 border-r">
               <div className="w-8 h-8 bg-primary text-primary-foreground rounded flex items-center justify-center">D</div>
               <span className="hidden md:inline">GovDMS</span>
             </div>
-            <div className="max-w-md w-full ml-8">
-              <GlobalSearch />
+            <div className="hidden lg:flex flex-col ml-2 leading-none">
+              <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Tenant</span>
+              <span className="text-sm font-semibold">Dept. of Infrastructure</span>
+            </div>
+            <div className="max-w-md w-full ml-4">
+              <GlobalSearch disabled={isFinalized} />
             </div>
           </div>
 
@@ -134,12 +138,13 @@ export const MainLayout = ({ children, isFinalized, onToggleLock }) => {
   );
 };
 
-const SidebarItem = ({ icon: Icon, label, active }) => (
+// eslint-disable-next-line no-unused-vars
+const SidebarItem = ({ icon: SidebarIcon, label, active }) => (
   <a href="#" className={cn(
     "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
     active ? "bg-primary text-primary-foreground" : "hover:bg-muted text-muted-foreground"
   )}>
-    <Icon className="w-4 h-4" />
+    <SidebarIcon className="w-4 h-4" />
     {label}
   </a>
 );

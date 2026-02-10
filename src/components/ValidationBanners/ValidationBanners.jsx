@@ -41,17 +41,7 @@ export const ValidationBanner = ({ type = 'warning', title, message, actionLabel
   );
 };
 
-export const ValidationList = () => {
-  const handleFix = (field) => {
-    console.log(`Navigating to fix: ${field}`);
-    const element = document.getElementById(field);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      element.classList.add('ring-2', 'ring-offset-2', 'ring-primary');
-      setTimeout(() => element.classList.remove('ring-2', 'ring-offset-2', 'ring-primary'), 3000);
-    }
-  };
-
+export const ValidationList = ({ onFix }) => {
   return (
     <div className="space-y-3">
       <ValidationBanner
@@ -59,14 +49,14 @@ export const ValidationList = () => {
         title="Missing Cover Letter"
         message="A formal cover letter is mandatory for government-grade proposals. Please upload one to continue."
         actionLabel="Add Now"
-        onAction={() => handleFix('cover-letter-input')}
+        onAction={() => onFix('cover-letter-input', 'content')}
       />
       <ValidationBanner
         type="warning"
         title="Index Outdated"
         message="The document index doesn't reflect the latest annexure additions. Regenerate to ensure compliance."
         actionLabel="Regenerate Index"
-        onAction={() => handleFix('document-index')}
+        onAction={() => onFix('document-index', 'content')}
       />
     </div>
   );

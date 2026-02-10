@@ -10,6 +10,21 @@ import { FileText, History, AlertTriangle, CheckCircle } from 'lucide-react';
 
 export const Dashboard = () => {
   const [isFinalized, setIsFinalized] = useState(false);
+  const [activeTab, setActiveTab] = useState('content');
+
+  const handleFix = (targetId, tabValue) => {
+    if (tabValue) setActiveTab(tabValue);
+
+    // Use a small timeout to allow tab switch to occur before scrolling
+    setTimeout(() => {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        element.classList.add('ring-4', 'ring-offset-4', 'ring-primary', 'transition-all', 'duration-500');
+        setTimeout(() => element.classList.remove('ring-4', 'ring-offset-4', 'ring-primary'), 2000);
+      }
+    }, 100);
+  };
 
   return (
     <MainLayout
@@ -40,13 +55,13 @@ export const Dashboard = () => {
         </div>
 
         {/* Validation Section - only show if not finalized */}
-        {!isFinalized && <ValidationList />}
+        {!isFinalized && <ValidationList onFix={handleFix} />}
 
         {/* Filters Section */}
-        <SmartFilters />
+        <SmartFilters disabled={isFinalized} />
 
         {/* Content Tabs */}
-        <Tabs.Root defaultValue="content" className="w-full">
+        <Tabs.Root value={activeTab} onValueChange={setActiveTab} className="w-full">
           <Tabs.List className="flex border-b mb-6">
             <TabTrigger value="content" icon={FileText} label="Document Content" />
             <TabTrigger value="diff" icon={History} label="Version Diff" />
@@ -111,7 +126,8 @@ export const Dashboard = () => {
   );
 };
 
-const TabTrigger = ({ value, icon: Icon, label }) => (
+// eslint-disable-next-line no-unused-vars
+const TabTrigger = ({ value, icon: TabIcon, label }) => (
   <Tabs.Trigger
     value={value}
     className={cn(
@@ -119,7 +135,7 @@ const TabTrigger = ({ value, icon: Icon, label }) => (
       "data-[state=active]:border-primary data-[state=active]:text-primary text-muted-foreground hover:text-foreground"
     )}
   >
-    <Icon className="w-4 h-4" />
+    <TabIcon className="w-4 h-4" />
     {label}
   </Tabs.Trigger>
 );

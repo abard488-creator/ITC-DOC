@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Search, FileText, Paperclip, Clock, X, Command } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Search, FileText, Paperclip, Clock, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '../../utils/cn';
 
 const recentSearches = [
@@ -16,11 +15,12 @@ const mockResults = [
   { id: 3, title: 'Annexure B: Data Privacy', type: 'Annexure', snippet: 'Detailed guidelines on data handling...' },
 ];
 
-export const GlobalSearch = () => {
+export const GlobalSearch = ({ disabled }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
 
   useEffect(() => {
+    if (disabled) return;
     const handleKeyDown = (e) => {
       if (e.key === 'k' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
@@ -29,22 +29,29 @@ export const GlobalSearch = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [disabled]);
 
   return (
     <>
       <div
-        className="relative flex items-center w-full max-w-sm"
-        onClick={() => setIsOpen(true)}
+        className={cn(
+          "relative flex items-center w-full max-w-sm",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"
+        )}
+        onClick={() => !disabled && setIsOpen(true)}
       >
         <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
           <Search className="w-4 h-4 text-muted-foreground" />
         </div>
         <input
           type="text"
-          className="block w-full h-9 pl-10 pr-12 text-sm border rounded-md bg-muted/50 border-input hover:bg-muted focus:ring-1 focus:ring-ring outline-none transition-colors"
+          className={cn(
+            "block w-full h-9 pl-10 pr-12 text-sm border rounded-md bg-muted/50 border-input focus:ring-1 focus:ring-ring outline-none transition-colors",
+            !disabled && "hover:bg-muted"
+          )}
           placeholder="Search..."
           readOnly
+          disabled={disabled}
         />
         <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
           <kbd className="hidden sm:flex h-5 select-none items-center gap-1 rounded border bg-background px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
